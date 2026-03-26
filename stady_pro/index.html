@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[ ACADEMIC TACTICAL SYSTEM v1.0 ]</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="system-logo">
+            <span class="blink">></span> SYS_ARCHITECT
+        </div>
+        <ul class="nav-links">
+            <li><button onclick="showSection('dashboard')" class="active"><i class="fas fa-terminal"></i> الرئيسية</button></li>
+            <li><button onclick="showSection('reminders')"><i class="fas fa-user-secret"></i> التذكيرات</button></li>
+            <li><button onclick="showSection('library')"><i class="fas fa-folder-open"></i> المكتبة</button></li>
+            <li><button onclick="showSection('roadmap')"><i class="fas fa-map-marked-alt"></i> المنهاج</button></li>
+        </ul>
+        <div class="system-status">
+            STATUS: <span class="online">ONLINE</span>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        
+        <section id="dashboard" class="content-section">
+            <header class="section-header">
+                <h2>[ MISSION_CONTROL ]</h2>
+                <div id="current-time">--:--:--</div>
+            </header>
+            <div class="card">
+                <h3>الطريق إلى BRI <span class="blink">_</span></h3>
+                <div class="progress-container">
+                    <div class="progress-bar" id="overall-progress" style="width: 10%">10%</div>
+                </div>
+                <p>المحور الحالي: الأعداد والحساب</p>
+            </div>
+        </section>
+
+        <section id="reminders" class="content-section" style="display:none;">
+            <header class="section-header">
+                <h2>[ TACTICAL_REMINDERS ]</h2>
+            </header>
+            <div class="input-terminal">
+                <input type="text" id="reminderText" placeholder="ادخل المهمة الدراسية...">
+                <input type="datetime-local" id="reminderDate">
+                <button onclick="addReminder()">[ EXECUTE ]</button>
+            </div>
+            <ul id="remindersList" class="task-log">
+                </ul>
+        </section>
+
+        <section id="library" class="content-section" style="display:none;">
+            <header class="section-header">
+                <h2>[ THE_ARCHIVES ]</h2>
+            </header>
+            <div class="library-grid">
+                <div class="file-explorer card">
+                    <h3>الملفات</h3>
+                    <ul>
+                        <li><button onclick="loadPDF('pdf/math_book.pdf')"><i class="fas fa-file-pdf"></i> المغني في الرياضيات</button></li>
+                        <li><button onclick="loadPDF('pdf/physics_notes.pdf')"><i class="fas fa-file-pdf"></i> ملخص الفيزياء</button></li>
+                    </ul>
+                </div>
+                <div class="pdf-viewer card">
+                    <iframe id="pdf-viewer" src="" frameborder="0"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap" class="content-section" style="display:none;">
+            <header class="section-header">
+                <h2>[ ACADEMIC_ROADMAP ]</h2>
+            </header>
+            <table class="roadmap-table card">
+                <thead>
+                    <tr>
+                        <th>المحور (الأولى ثانوي)</th>
+                        <th>الحالة</th>
+                        <th>العملية</th>
+                    </tr>
+                </thead>
+                <tbody id="roadmap-list">
+                    <tr>
+                        <td>الأعداد والحساب</td>
+                        <td><span class="status studying">قيد الدراسة</span></td>
+                        <td><button class="btn-action">[ MARK_DONE ]</button></td>
+                    </tr>
+                    </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
